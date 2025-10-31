@@ -119,7 +119,7 @@ Dataset olmadan inference yapılabilir, ancak yeniden eğitim **mümkün değild
 
 | Model Eğitim | Model Eğitim |
 |-----------|-----------|
-| ![4](img/4.png) | ![5](img/5.png) |
+| ![4](img/4.PNG) | ![5](img/5.PNG) |
 
 ## 👨‍💻 Geliştirici  
 
