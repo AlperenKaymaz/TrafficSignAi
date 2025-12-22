@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Trafik Levha Sistemi</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #121212; color: white; text-align: center; margin: 0; padding: 20px; }
+        .main-container { display: flex; flex-direction: column; align-items: center; }
+        #video-feed { border: 4px solid #333; border-radius: 15px; max-width: 90%; height: auto; display: none; margin-bottom: 20px; }
+        .dashboard { background: #1e1e1e; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 400px; }
+        .detected-sign { font-size: 32px; color: #00ff00; font-weight: bold; margin: 15px 0; min-height: 40px; }
+        .history-section { margin-top: 30px; width: 100%; }
+        .history-list { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 15px; }
+        .history-item { background: #252525; padding: 10px; border-radius: 10px; width: 120px; border: 1px solid #444; }
+        .history-item img { width: 100px; height: 100px; object-fit: contain; border-radius: 5px; }
+        .btn { padding: 12px 25px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #3498db; color: white; transition: 0.3s; }
+        .btn.active { background: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>Trafik Levha Tanıma Paneli</h1>
+        
+        <img id="video-feed" src="{{ url_for('video_feed') }}">
+
+        <div class="dashboard">
+            <button id="cam-btn" class="btn" onclick="toggleCam()">Kamerayı Aç</button>
+            <p style="margin-top: 15px; color: #888;">Anlık Durum:</p>
+            <div id="sign-name" class="detected-sign">Sistem Başlatılıyor...</div>
+            <p>Güven: %<span id="sign-conf">0</span></p>
+        </div>
+
+        <div class="history-section">
+            <h3>Son Tespit Edilen 5 Tabela</h3>
+            <div id="history-list" class="history-list">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCam() {
+            const img = document.getElementById("video-feed");
+            const btn = document.getElementById("cam-btn");
+            if (img.style.display === "none" || img.style.display === "") {
+                img.style.display = "block";
+                btn.innerText = "Kamerayı Kapat";
+                btn.classList.add("active");
+            } else {
+                img.style.display = "none";
+                btn.innerText = "Kamerayı Aç";
+                btn.classList.remove("active");
+            }
+        }
+
+        function update() {
+            fetch('/get_data')
+                .then(res => res.json())
+                .then(data => {
+                    // Üst panel güncelleme
+                    document.getElementById("sign-name").innerText = data.sign;
+                    document.getElementById("sign-conf").innerText = (data.conf * 100).toFixed(0);
+
+                    // Geçmiş resimleri güncelleme
+                    const hList = document.getElementById("history-list");
+                    hList.innerHTML = "";
+                    data.history.forEach(item => {
+                        const div = document.createElement("div");
+                        div.className = "history-item";
+                        div.innerHTML = `
+                            <img src="data:image/jpeg;base64,${item.img}">
+                            <p style="font-size:12px; margin:5px 0;">${item.name}</p>
+                        `;
+                        hList.appendChild(div);
+                    });
+                });
+        }
+
+        setInterval(update, 500); // 500ms'de bir verileri çek
+    </script>
+</body>
+</html>
