@@ -125,7 +125,7 @@ Dataset olmadan inference yapılabilir, ancak yeniden eğitim **mümkün değild
 
 | Arayüz |
 |-----------|
-| ![6](img/6.PNG) |
+| ![6](img/6.png) |
 ## 👨‍💻 Geliştirici  
 
 **Alperen Kaymaz**  
