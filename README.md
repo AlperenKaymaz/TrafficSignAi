@@ -21,9 +21,12 @@ Bu nedenle model **tekrardan eğitilemez**, sadece **hazır eğitilmiş modelle 
 │   └── detect/
 │       └── traffic_sign_model3/
 │           └── weights/
-│               └── best.pt      # Eğitilmiş model dosyası
+│               └── best.pt     # Eğitilmiş model dosyası
+├── templates/
+    └──index.html               # Son 5 tabelayı kayıt edebileceğiniz ve kamerayı görebileceğiniz arayüz
 ├── train_yolo.py               # Eğitim betiği (dataset gerektirir)
-├── realtime3.py           # Gerçek zamanlı tespit
+├── realtime3.py                # Gerçek zamanlı tespit
+├── app2.py                     #Gerçek zamanlı kamera tespiti ve server
 └── README.md
 ```
 
@@ -107,7 +110,6 @@ Dataset olmadan inference yapılabilir, ancak yeniden eğitim **mümkün değild
 | Model | YOLOv8n |
 | Görsel Sayısı | 10.589 |
 | Tespit Türü | Gerçek zamanlı |
-| Takip | Centroid Tracker |
 | Kullanım | ✅ Hazır model ile çalışır |
 
 ---
@@ -121,6 +123,9 @@ Dataset olmadan inference yapılabilir, ancak yeniden eğitim **mümkün değild
 |-----------|-----------|
 | ![4](img/4.PNG) | ![5](img/5.PNG) |
 
+| Arayüz |
+|-----------|
+| ![6](img/6.PNG) |
 ## 👨‍💻 Geliştirici  
 
 **Alperen Kaymaz**  
