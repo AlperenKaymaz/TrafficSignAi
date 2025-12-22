@@ -9,7 +9,7 @@ from collections import deque
 
 app = Flask(__name__)
 
-# ---------- AYARLAR (Senin Kodunla Birebir) ----------
+# ---------- AYARLAR----------
 model_path = "runs/detect/traffic_sign_model3/weights/best.pt"
 model = YOLO(model_path)
 
@@ -26,7 +26,7 @@ recent_signs = deque(maxlen=5)
 last_added_cls = -1
 lock = threading.Lock()
 
-# ---------- TRACKER (Senin Kodun) ----------
+# ---------- TRACKER ----------
 class CentroidTracker:
     def __init__(self, max_lost=6):
         self.next_id = 0
@@ -71,7 +71,7 @@ def process_camera():
         frame_zoomed = frame[zy1:zy2, zx1:zx2]
         frame_resized = cv2.resize(frame_zoomed, (w, h), interpolation=cv2.INTER_LINEAR)
 
-        # 2. YOLO TAHMİNİ (Yüksek Çözünürlüklü Upscale)
+        # 2. YOLO TAHMİNİ
         scale = UPSCALE_SIZE / max(w, h)
         if scale > 1:
             new_w, new_h = int(w * scale), int(h * scale)
@@ -79,7 +79,7 @@ def process_camera():
         else:
             frame_infer = frame_resized
 
-        # Tahmin (imgsz=UPSCALE_SIZE burada çok kritik!)
+        # Tahmin
         results = model(frame_infer, imgsz=UPSCALE_SIZE, conf=CONF_THRESHOLD, iou=IOU_THRESHOLD, verbose=False)
 
         detections = []
